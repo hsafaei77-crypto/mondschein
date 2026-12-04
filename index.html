@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141a3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mondschein">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>Mondschein Deutsch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm night-reading app, friendly for a learner
+   IDEA: a moonlit pocket library: stories on a shelf, a stack of flashcards
+   PICTURE: the library shelf of story cards, the reader with colour-marked German
+   COLOUR and TYPE: night blue #141a3a with moon gold; Literata for German, Vazirmatn for Persian
+   LAYOUT: top bar, one view at a time, bottom tab bar on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f1f3f7,#0f1220);--page:light-dark(#fff,#1a1e30);--ink:light-dark(#1a1c24,#e8e9f0);--mute:light-dark(#5f6475,#a3a8bd);--line:light-dark(#dfe2ea,#2f3450);--night:#141a3a;--moon:#f3c64b;--ok:#2d8a4e;--bad:#d23c3c;--fs:19px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-bottom:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Vazirmatn,Tahoma,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+button{font-family:inherit}
+.top{background:var(--night);color:#eef0ff;padding:calc(14px + env(safe-area-inset-top)) max(5vw,16px) 14px;display:flex;align-items:center;gap:12px}
+.top h1{font:600 20px Literata,serif;margin:0;flex:1;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .back{background:none;border:0;color:#fff;font-size:24px;width:44px;height:44px;cursor:pointer}
+.top .back[hidden]{display:none}
+main{max-width:860px;margin:0 auto;padding:16px max(4vw,14px)}
+.tabs{position:fixed;inset:auto 0 0 0;background:var(--page);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:10}
+.tabs a{flex:1;text-align:center;padding:10px 0;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;min-height:56px}
+.tabs a.on{color:var(--ink);box-shadow:inset 0 3px 0 var(--moon)}
+.tabs b{display:inline-block;background:var(--bad);color:#fff;border-radius:10px;font-size:12px;padding:0 7px;margin-inline-start:4px}
+.hero{background:var(--night);color:#eef0ff;border-radius:18px;padding:22px 20px;margin-bottom:18px;position:relative;overflow:hidden}
+.hero h2{margin:0 0 4px;font-size:22px}.hero p{margin:0;opacity:.85}
+.stats{display:flex;gap:20px;margin-top:14px;flex-wrap:wrap}
+.stats div{font-size:13px;opacity:.85}.stats b{display:block;font:600 28px Literata,serif;color:var(--moon)}
+.shelf{display:grid;gap:12px}
+.story{display:block;background:var(--page);border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:inherit;text-decoration:none}
+.story h3{font:600 20px/1.25 Literata,serif;margin:6px 0 2px;direction:ltr;text-align:left}
+.story .fa{color:var(--mute);font-size:14px}
+.story p{margin:6px 0 0;font-size:15px}
+.pill{display:inline-block;font-size:12px;font-weight:800;border-radius:8px;padding:1px 8px;background:color-mix(in srgb,var(--moon) 30%,transparent);margin-inline-end:6px}
+.pill.done{background:color-mix(in srgb,var(--ok) 22%,transparent);color:var(--ok)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);margin:-16px 0 8px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chip{flex:none;font:600 13px Vazirmatn;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink);border-radius:20px;padding:4px 11px;min-height:36px;cursor:pointer}
+.chip[aria-pressed=false]{background:transparent;opacity:.45;text-decoration:line-through}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.btn{font:600 14px Vazirmatn;background:var(--page);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:44px;cursor:pointer}
+.btn.main{background:var(--night);color:#fff;border-color:var(--night)}
+.btn:focus-visible,.chip:focus-visible,mark:focus-visible,a:focus-visible{outline:3px solid #2167b0;outline-offset:2px}
+.ch{margin:26px 0 10px}.ch h2{font:600 24px/1.2 Literata,serif;direction:ltr;text-align:left;margin:0}.ch span{color:var(--mute);font-weight:600;font-size:14px}
+.card{background:var(--page);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 12px}
+.de{direction:ltr;text-align:left;font:var(--fs)/2 Literata,Georgia,serif}
+.de .n{font:600 12px Vazirmatn;color:var(--mute);margin-right:8px}
+mark{background:color-mix(in srgb,var(--c) 16%,transparent);color:inherit;border-bottom:2.5px solid var(--c);border-radius:3px;padding:0 2px;cursor:pointer}
+mark.off{background:none;border-bottom-color:transparent;cursor:text}
+mark.on{background:color-mix(in srgb,var(--c) 35%,transparent)}
+.tr{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px;font-size:17px}
+body.hideFa .tr{filter:blur(6px);cursor:pointer;user-select:none}
+.row{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;align-items:center}
+.say{font:600 13px Vazirmatn;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:8px;padding:4px 10px;min-height:36px;cursor:pointer}
+details{margin-top:2px;font-size:15px}summary{cursor:pointer;color:var(--mute);font-weight:600;min-height:36px;display:flex;align-items:center}
+ul.nt{margin:4px 0 0;padding:0 18px 0 0}ul.nt li{margin:6px 0}
+.w{direction:ltr;unicode-bidi:isolate;font-family:Literata,serif;font-weight:600;color:var(--c)}
+.tag{font-size:12px;font-weight:600;color:var(--c);margin-inline-start:6px}
+.quiz{background:color-mix(in srgb,#2167b0 7%,var(--page));border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:14px 0 6px}
+.quiz h3{margin:0;font:600 18px Literata,serif;direction:ltr;text-align:left}
+.q{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line);margin-top:8px}
+.q .st{direction:ltr;text-align:left;font:17px Literata,serif;flex:1 1 240px}
+.q .ab{display:flex;gap:6px}
+.q button{font:600 14px Literata,serif;min-width:88px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--page);color:var(--ink);cursor:pointer}
+.q button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.q button.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.q .fb{flex-basis:100%;font-size:14px;color:var(--mute)}
+.guess{background:var(--night);color:#eef0ff;border-radius:16px;padding:20px;margin:22px 0;text-align:center}
+.guess h3{font:600 24px Literata,serif;margin:0 0 4px;direction:ltr}.guess p{margin:0 0 12px;opacity:.9}
+.gb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.gb button{font:600 16px Literata,serif;min-height:48px;min-width:110px;border-radius:12px;border:2px solid var(--moon);background:transparent;color:#fff;cursor:pointer}
+.gb button.pick{background:var(--moon);color:var(--night)}.gb .skip{border-color:#ffffff55;font:600 14px Vazirmatn}
+h2.sec{font:800 20px/1.3 Vazirmatn;margin:34px 0 10px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.rule{background:var(--page);border:1px solid var(--line);border-inline-start:5px solid var(--c);border-radius:12px;padding:12px 14px}
+.rule h3{margin:0 0 4px;font-size:16px}.rule p{margin:0;font-size:15px}
+.ex{direction:ltr;text-align:left;font:15px/1.7 Literata,serif;background:color-mix(in srgb,var(--c) 9%,transparent);border-radius:8px;padding:6px 10px;margin-top:6px}
+.endbox{text-align:center;margin:30px 0 10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#pop{position:fixed;inset-inline:12px;bottom:calc(68px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;background:var(--page);border:2px solid var(--c,var(--line));border-radius:16px;padding:14px 16px;box-shadow:0 12px 40px #0005;z-index:20;display:none}
+#pop.show{display:block}#pop .w{font-size:20px}#pop p{margin:6px 0 10px}
+#pop .x{position:absolute;top:4px;left:4px;width:44px;height:44px;border:0;background:transparent;color:var(--mute);font-size:22px;cursor:pointer}
+.fc{background:var(--page);border:1px solid var(--line);border-radius:20px;min-height:260px;padding:26px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;margin:12px 0}
+.fc .w{font-size:30px}.fc .back{margin-top:14px;font-size:16px;max-width:46ch}
+.fc .hint{color:var(--mute);font-size:13px;margin-top:16px}
+.ans{display:flex;gap:10px}.ans .btn{flex:1;min-height:52px;font-size:16px}
+.ans .no{border-color:var(--bad);color:var(--bad)}.ans .yes{background:var(--ok);color:#fff;border-color:var(--ok)}
+.list{background:var(--page);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.li:last-child{border:0}.li .w{flex:1;text-align:left}
+.li small{color:var(--mute);white-space:nowrap}
+.li button{background:none;border:0;color:var(--mute);font-size:20px;width:44px;height:44px;cursor:pointer}
+.empty{color:var(--mute);text-align:center;padding:30px 10px}
+.set{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.note{font-size:13px;color:var(--mute)}
+#toast{position:fixed;inset-inline:0;bottom:calc(84px + env(safe-area-inset-bottom));margin:auto;width:max-content;max-width:90vw;background:var(--night);color:#fff;border-radius:12px;padding:8px 16px;font-size:14px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="top"><button class="back" id="back" hidden aria-label="بازگشت">→</button><h1 id="ttl">Mondschein Deutsch</h1></div>
+<main id="view"><p class="empty">در حال بارگذاری…</p></main>
+<nav class="tabs" id="tabs"></nav>
+<div id="pop" role="dialog" aria-live="polite"><button class="x" aria-label="بستن">×</button><div id="popIn"></div></div>
+<div id="toast" role="status"></div>
+<script src="stories.js"></script>
+<script>
+{
+const CATS=window.CATS,STORIES=window.STORIES;
+const KEY='mondschein-v1';
+let st={done:{},quiz:{},guess:{},cards:[],fs:19};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
+const GAPS=[0,1,3,7,14,30];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=s=>s.replace(/\[\[(.+?)::\w+::.+?\]\]/g,'$1');
+const col=c=>(CATS[c]||CATS.vocab)[1],lab=c=>(CATS[c]||CATS.vocab)[0];
+const $=id=>document.getElementById(id);
+const view=$('view'),toastEl=$('toast');
+let notes=[],plains=[],cur=null,flip=false;
+const toast=t=>{toastEl.textContent=t;toastEl.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.classList.remove('show'),1800)};
+const due=()=>st.cards.filter(c=>c.due<=today());
+const hasCard=(w,sid)=>st.cards.some(c=>c.w===w&&c.sid===sid);
+const addCard=(n,sid)=>{if(hasCard(n.w,sid))return false;st.cards.push({w:n.w,n:n.n,c:n.c,sid,box:0,due:today()});save();return true};
+document.documentElement.style.setProperty('--fs',st.fs+'px');
+
+function tabs(r){const d=due().length;$('tabs').innerHTML=`<a href="#library" class="${r==='library'||r.startsWith('s-')?'on':''}">کتابخانه</a><a href="#cards" class="${r==='cards'?'on':''}">فلش‌کارت${d?`<b>${d}</b>`:''}</a><a href="#settings" class="${r==='settings'?'on':''}">تنظیمات</a>`}
+
+function library(){
+ const done=Object.keys(st.done).length;
+ view.innerHTML=`<section class="hero"><h2>Hallo! امروز چه بخوانیم؟</h2><p>داستان‌ها را بخوانید، نکته‌ها را لمس کنید و واژه‌ها را به فلش‌کارت اضافه کنید.</p>
+ <div class="stats"><div><b>${done}/${STORIES.length}</b>خوانده‌شده</div><div><b>${st.cards.length}</b>فلش‌کارت</div><div><b>${due().length}</b>مرور امروز</div></div></section>
+ <div class="shelf">${STORIES.map(s=>{const n=s.chapters.reduce((a,c)=>a+c.s.length,0);return `<a class="story" href="#s-${esc(s.id)}"><span class="pill">${esc(s.level)}</span><span class="pill">${esc(s.kind)}</span>${st.done[s.id]?'<span class="pill done">✓ خوانده شد</span>':''}
+ <h3>${esc(s.title)}</h3><div class="fa">${esc(s.fa)} · ${n} جمله</div><p>${esc(s.desc)}</p></a>`}).join('')}</div>
+ <p class="note" style="margin-top:16px">داستان‌های تازه در فایل stories.js اضافه می‌شوند.</p>`;
+}
+
+function reader(s){
+ notes=[];plains=[];let idx=0,html='';
+ const parse=(t,i)=>t.replace(/\[\[(.+?)::(\w+)::(.+?)\]\]/g,(m,w,c,n)=>{const k=notes.length;notes.push({w,c,n,i});return `<mark tabindex="0" data-k="${k}" data-c="${c}" style="--c:${col(c)}">${esc(w)}</mark>`});
+ const used=new Set();
+ s.chapters.forEach((ch,ci)=>{
+  let part=`<div class="ch"><h2>${esc(ch.t)}</h2><span>${esc(ch.fa)}</span></div>`;
+  ch.s.forEach(([de,fa])=>{const i=idx++;plains[i]=plain(de);const d=parse(de,i),mine=notes.filter(x=>x.i===i);mine.forEach(x=>used.add(x.c));
+   part+=`<article class="card"><div class="de"><span class="n">${i+1}</span>${d}</div><div class="tr">${esc(fa)}</div><div class="row"><button class="say" data-i="${i}">▶ شنیدن</button></div>
+   <details><summary>نکته‌ها (${mine.length})</summary><ul class="nt">${mine.map(x=>`<li style="--c:${col(x.c)}"><span class="w">${esc(x.w)}</span><span class="tag">${lab(x.c)}</span><br>${esc(x.n)}</li>`).join('')}</ul></details></article>`});
+  if(ch.q&&ch.q.length){const qs=st.quiz[s.id]||{};part+=`<section class="quiz"><h3>Richtig oder falsch?</h3>${ch.q.map((q,qi)=>{const k=ci+'-'+qi,a=qs[k];const r=a===undefined?'':(a===String(q[1])?'ok':'bad');
+   return `<div class="q" data-k="${k}" data-a="${q[1]}" data-f="${esc(q[2])}"><div class="st">${esc(q[0])}</div><div class="ab"><button data-v="true" class="${a==='true'?r:''}">richtig</button><button data-v="false" class="${a==='false'?r:''}">falsch</button></div><div class="fb" ${a===undefined?'hidden':''}>${a===undefined?'':(r==='ok'?'آفرین! ':'نه، ')+esc(q[2])}</div></div>`}).join('')}</section>`}
+  const g=s.guess;
+  if(g&&ci===g.after){const pick=st.guess[s.id];part+=`<section class="guess"><h3>${esc(g.q)}</h3><p>قبل از فصل بعد حدس بزنید. راهنمایی: ${esc(g.hint)}</p><div class="gb">${g.opts.map(o=>`<button data-g="${esc(o)}" class="${pick===o?'pick':''}">${esc(o)}</button>`).join('')}<button class="skip" data-g="-">بدون حدس، ادامه</button></div></section>`}
+  html+=(g&&ci>g.after)?`<div class="locked" ${st.guess[s.id]?'':'hidden'}>${part}</div>`:part;
+ });
+ const vocab=[];const seen=new Set();notes.forEach(n=>{if(n.c==='vocab'&&!seen.has(n.w)){seen.add(n.w);vocab.push(n)}});
+ view.innerHTML=`<div class="bar"><div class="chips">${[...used].map(c=>`<button class="chip" aria-pressed="true" data-c="${c}" style="--c:${col(c)}">${lab(c)}</button>`).join('')}</div>
+ <div class="tools"><button class="btn" id="tFa">${document.body.classList.contains('hideFa')?'نمایش ترجمه':'پنهان کردن ترجمه'}</button><button class="btn" id="tAll">باز کردن نکته‌ها</button><button class="btn" data-fs="-1" aria-label="کوچک‌تر">A−</button><button class="btn" data-fs="1" aria-label="بزرگ‌تر">A+</button></div></div>
+ ${s.personal?'<p class="note">این درس از کتاب خودتان است و فقط برای استفادهٔ شخصی است.</p>':''}
+ ${html}
+ ${s.rules?`<h2 class="sec">قاعده‌های این درس</h2><div class="rules">${s.rules.map(r=>`<div class="rule" style="--c:${col(r[0])}"><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p><div class="ex">${esc(r[3])}</div></div>`).join('')}</div>`:''}
+ <div class="endbox"><button class="btn" id="addAll">افزودن ${vocab.length} واژهٔ این درس به فلش‌کارت</button><button class="btn main" id="fin">${st.done[s.id]?'✓ خوانده شد':'تمام کردم'}</button></div>`;
+ $('addAll').onclick=()=>{let n=0;vocab.forEach(v=>{if(addCard(v,s.id))n++});toast(n?`${n} واژه اضافه شد`:'همه قبلاً اضافه شده‌اند');tabs('s-')};
+ $('fin').onclick=()=>{st.done[s.id]=true;save();$('fin').textContent='✓ خوانده شد';toast('آفرین!')};
+ $('tFa').onclick=e=>{const h=document.body.classList.toggle('hideFa');document.querySelectorAll('.tr').forEach(f=>f.style.filter='');e.target.textContent=h?'نمایش ترجمه':'پنهان کردن ترجمه'};
+ let all=false;$('tAll').onclick=e=>{all=!all;view.querySelectorAll('article details').forEach(d=>d.open=all);e.target.textContent=all?'بستن نکته‌ها':'باز کردن نکته‌ها'};
+ view.dataset.sid=s.id;
+}
+
+function cards(){
+ const d=due();
+ if(!st.cards.length){view.innerHTML=`<div class="empty"><p>هنوز فلش‌کارتی ندارید.</p><p>در هر درس روی یک واژهٔ رنگی بزنید و «افزودن به فلش‌کارت» را انتخاب کنید، یا در پایان درس همهٔ واژه‌ها را یک‌جا اضافه کنید.</p><a class="btn main" href="#library" style="display:inline-flex;align-items:center;text-decoration:none">رفتن به کتابخانه</a></div>`;return}
+ const list=`<h2 class="sec">همهٔ کارت‌ها (${st.cards.length})</h2><div class="list">${st.cards.map((c,i)=>`<div class="li" style="--c:${col(c.c)}"><span class="w">${esc(c.w)}</span><small>${c.due<=today()?'امروز':'تا '+(c.due-today())+' روز'}</small><button data-del="${i}" aria-label="حذف">×</button></div>`).join('')}</div>`;
+ if(!d.length){view.innerHTML=`<div class="empty"><p><b>برای امروز مروری نمانده.</b></p><p>فردا دوباره سر بزنید.</p></div>${list}`;return}
+ const c=d[0];
+ view.innerHTML=`<p class="note">${d.length} کارت برای مرور امروز · جعبهٔ ${c.box+1} از ${GAPS.length}</p>
+ <div class="fc" id="fc" style="--c:${col(c.c)}" tabindex="0"><span class="w">${esc(c.w)}</span>${flip?`<div class="tag">${lab(c.c)}</div><div class="back">${esc(c.n)}</div>`:'<div class="hint">برای دیدن معنی لمس کنید</div>'}</div>
+ ${flip?`<div class="ans"><button class="btn no" data-r="0">بلد نبودم</button><button class="btn yes" data-r="1">بلد بودم</button></div>`:`<div class="ans"><button class="btn" id="sayW">▶ شنیدن</button></div>`}${list}`;
+ $('fc').onclick=()=>{flip=!flip;cards()};
+ if($('sayW'))$('sayW').onclick=()=>speak(c.w);
+}
+
+function settings(){
+ view.innerHTML=`<h2 class="sec" style="margin-top:6px">تنظیمات</h2>
+ <div class="set"><span>اندازهٔ متن آلمانی: ${st.fs}px</span><span><button class="btn" data-fs="-1">A−</button> <button class="btn" data-fs="1">A+</button></span></div>
+ <div class="set"><span>پاک کردن پیشرفت و فلش‌کارت‌ها</span><button class="btn" id="reset">پاک کردن</button></div>
+ <div class="set"><span>نصب روی گوشی</span><span class="note">آیفون: Safari ← دکمهٔ Share ← Add to Home Screen<br>اندروید: Chrome ← منوی ⋮ ← Install app</span></div>
+ <p class="note">پیشرفت شما فقط روی همین گوشی و همین مرورگر ذخیره می‌شود.</p>`;
+ let sure=false;$('reset').onclick=e=>{if(!sure){sure=true;e.target.textContent='مطمئنید؟ دوباره بزنید';return}st={done:{},quiz:{},guess:{},cards:[],fs:st.fs};save();toast('پاک شد');settings()};
+}
+
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[„“–]/g,' '));u.lang='de-DE';u.rate=.82;speechSynthesis.speak(u)}catch(e){toast('پخش صدا در این مرورگر ممکن نیست')}}
+
+function route(){
+ const r=(location.hash||'#library').slice(1);closePop();flip=false;
+ const s=r.startsWith('s-')&&STORIES.find(x=>x.id===r.slice(2));
+ $('back').hidden=!s;$('ttl').textContent=s?s.title:'Mondschein Deutsch';
+ if(s)reader(s);else if(r==='cards')cards();else if(r==='settings')settings();else library();
+ tabs(r);window.scrollTo(0,0);
+}
+
+const pop=$('pop'),popIn=$('popIn');
+function openPop(m){const x=notes[+m.dataset.k],sid=view.dataset.sid;if(cur)cur.classList.remove('on');cur=m;m.classList.add('on');pop.style.setProperty('--c',col(x.c));
+ const had=hasCard(x.w,sid);popIn.innerHTML=`<span class="w">${esc(x.w)}</span><span class="tag">${lab(x.c)}</span><p>${esc(x.n)}</p><button class="btn" id="addOne" ${had?'disabled':''}>${had?'✓ در فلش‌کارت‌ها':'+ افزودن به فلش‌کارت'}</button>`;
+ $('addOne').onclick=e=>{addCard(x,sid);e.target.textContent='✓ در فلش‌کارت‌ها';e.target.disabled=true;tabs('s-')};pop.classList.add('show')}
+function closePop(){pop.classList.remove('show');if(cur)cur.classList.remove('on');cur=null}
+pop.querySelector('.x').addEventListener('click',closePop);
+
+document.addEventListener('click',e=>{
+ const t=e.target;
+ if(!t.closest('#pop')&&!t.closest('mark'))closePop();
+ const m=t.closest('mark');if(m&&!m.classList.contains('off')){openPop(m);return}
+ const ch=t.closest('.chip');if(ch){const on=ch.getAttribute('aria-pressed')!=='true';ch.setAttribute('aria-pressed',on);view.querySelectorAll(`mark[data-c="${ch.dataset.c}"]`).forEach(x=>x.classList.toggle('off',!on));return}
+ const f=t.closest('.tr');if(f&&document.body.classList.contains('hideFa')){f.style.filter='none';return}
+ const sb=t.closest('.say');if(sb){speak(plains[+sb.dataset.i]);return}
+ const fs=t.closest('[data-fs]');if(fs){st.fs=Math.min(26,Math.max(15,st.fs+ +fs.dataset.fs));document.documentElement.style.setProperty('--fs',st.fs+'px');save();if(location.hash==='#settings')settings();return}
+ const qb=t.closest('.q button');if(qb){const q=qb.closest('.q'),sid=view.dataset.sid,ok=q.dataset.a===qb.dataset.v;(st.quiz[sid]=st.quiz[sid]||{})[q.dataset.k]=qb.dataset.v;save();q.querySelectorAll('button').forEach(b=>b.className='');qb.className=ok?'ok':'bad';const fb=q.querySelector('.fb');fb.hidden=false;fb.textContent=(ok?'آفرین! ':'نه، ')+q.dataset.f;return}
+ const g=t.closest('.gb button');if(g){const sid=view.dataset.sid;st.guess[sid]=g.dataset.g;save();view.querySelectorAll('.gb button').forEach(b=>b.classList.toggle('pick',b===g&&g.dataset.g!=='-'));const l=view.querySelector('.locked');if(l){l.hidden=false;l.scrollIntoView({behavior:'smooth',block:'start'})}return}
+ const r=t.closest('[data-r]');if(r){const c=due()[0];if(c){if(r.dataset.r==='1'){c.box=Math.min(GAPS.length-1,c.box+1);c.due=today()+GAPS[c.box]}else{c.box=0;c.due=today();st.cards.push(st.cards.splice(st.cards.indexOf(c),1)[0])}save()}flip=false;cards();tabs('cards');return}
+ const del=t.closest('[data-del]');if(del){st.cards.splice(+del.dataset.del,1);save();cards();tabs('cards');return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop();if((e.key==='Enter'||e.key===' ')&&e.target.matches('mark')){e.preventDefault();openPop(e.target)}});
+$('back').onclick=()=>{location.hash='#library'};
+window.addEventListener('hashchange',route);
+route();
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
